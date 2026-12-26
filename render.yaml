@@ -1,0 +1,16 @@
+# Render Blueprint: dashboard > New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: snack-rumble
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm test && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      # The room server's address, ending in the game's path: wss://<game-room-server>.onrender.com/snackrumble
+      - key: GAME_SERVER_URL
+        sync: false
